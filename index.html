@@ -665,7 +665,7 @@ body.present .note.fresh { animation: land .7s cubic-bezier(.2,1.3,.5,1); }
     <a class="tile b" href="#a2">
       <span class="eyebrow">Activity 2</span>
       <h2>What can the ? look like</h2>
-      <p>Name one everyday choice that works for you, for brands, and for the planet at once. Six worked examples are on the page to get you started.</p>
+      <p>Name one everyday choice that works for you, for brands, and for the planet at once. A worked example is on the page to get you started.</p>
       <span class="go">Open the builder →</span>
     </a>
   </div>
@@ -775,9 +775,9 @@ body.present .note.fresh { animation: land .7s cubic-bezier(.2,1.3,.5,1); }
     <div class="ms">Sweet spot<span class="q">?</span></div>
   </div>
 
-  <p class="seedrow"><button class="btn ghost" id="seedBtn">Reveal all six examples</button></p>
+  <p class="seedrow"><button class="btn ghost" id="seedBtn">Hide the example</button></p>
 
-  <section class="cards" id="seedCards" aria-label="Six worked examples"></section>
+  <section class="cards" id="seedCards" aria-label="Worked example"></section>
   <section class="cards" id="liveCards" aria-label="Examples from the room"></section>
 
   <div class="footer-pill plain">
@@ -1163,15 +1163,10 @@ $("noteSave").addEventListener("click", async function () {
    ACTIVITY 2 — the sweet spot
    ================================================================= */
 const SEEDS = [
-  { icon: "💧", title: "Refill water bottle", me: "I carry my own bottle.", market: "I support brands with refill stations.", world: "Less plastic waste.", line: "Good for me, brands, and the planet." },
-  { icon: "👕", title: "Buy second-hand clothes", me: "I save money and buy less new clothing.", market: "I support resale and thrift businesses.", world: "Less waste and lower carbon impact.", line: "A practical sweet spot choice." },
-  { icon: "🌿", title: "Choose products with less packaging", me: "I bring my own bag and avoid extra packaging.", market: "I buy from brands that reduce packaging.", world: "Less trash and less resource use.", line: "A simple everyday sweet spot." },
-  { icon: "🌱", title: "Eat less meat sometimes", me: "I choose one or two meat-free meals each week.", market: "I support brands and restaurants with plant-based options.", world: "Lower emissions and lower resource use.", line: "Small habit, wider impact." },
-  { icon: "🔧", title: "Use products longer", me: "I repair and keep my phone, clothes, or shoes longer.", market: "I buy durable products from responsible brands.", world: "Less waste, especially e-waste.", line: "Longer use creates shared value." },
-  { icon: "🤝", title: "Buy from ethical local brands", me: "I choose products that fit my values.", market: "I support honest local businesses.", world: "Supports communities and reduces transport impact.", line: "Personal values meet wider impact." }
+  { icon: "💧", title: "Refill water bottle", me: "I carry my own bottle.", market: "I support brands with refill stations.", world: "Less plastic waste.", line: "Good for me, brands, and the planet." }
 ];
 
-let store2 = null, cards = [], seedMode = "one";  /* one | all | none */
+let store2 = null, cards = [], showSeed = true;
 
 function cardHtml(c, index, seed) {
   const colour = "c" + ((index % 3) + 1);
@@ -1190,20 +1185,17 @@ function cardHtml(c, index, seed) {
 }
 
 function render2() {
-  const shown = seedMode === "all" ? SEEDS : (seedMode === "one" ? SEEDS.slice(0, 1) : []);
-  $("seedCards").innerHTML = shown.map(function (c, i) { return cardHtml(c, i, true); }).join("");
-  $("seedCards").hidden = shown.length === 0;
+  $("seedCards").innerHTML = showSeed ? cardHtml(SEEDS[0], 0, true) : "";
+  $("seedCards").hidden = !showSeed;
   $("liveCards").innerHTML = cards.length
     ? cards.map(function (c, i) { return cardHtml(c, i, false); }).join("")
     : '<p class="empty">No examples from the room yet. Add the first one.</p>';
   if (current === "a2") { paintCount(); paintPresentCount(); }
 }
 
-const SEED_CYCLE = { one: "all", all: "none", none: "one" };
-const SEED_LABEL = { one: "Reveal all six examples", all: "Hide the examples", none: "Show one example" };
 $("seedBtn").addEventListener("click", function () {
-  seedMode = SEED_CYCLE[seedMode];
-  $("seedBtn").textContent = SEED_LABEL[seedMode];
+  showSeed = !showSeed;
+  $("seedBtn").textContent = showSeed ? "Hide the example" : "Show the example";
   render2();
 });
 
