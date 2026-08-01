@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sustainability workshop — live activities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<!-- ==================================================================
+     EDIT ONLY THIS BLOCK
+     ==================================================================
+     eventCode     A short id for this session. Change it for each new
+                   cohort so the boards start empty. Letters, numbers
+                   and dashes only.
+     hostPasscode  Typed once by you to unlock delete, clear and export.
+                   Anyone reading the page source can see it, so treat it
+                   as a speed bump and change it before each session.
+     firebase      Paste the config object from your Firebase project.
+                   The databaseURL line is the one that matters. Leave it
+                   empty and the page runs in solo mode, where notes stay
+                   on each person's own device.
+     ================================================================== -->
+<script>
+window.WORKSHOP_CONFIG = {
+  eventCode: "sustainability",
+
+  hostPasscode: "limwengmarc",
+
+  firebase: {
+    apiKey: "AIzaSyCVcoyPGrXK8KQJssfnfCwWQROBQKLXSPg",
+    authDomain: "sustainability-marketing.firebaseapp.com",
+    databaseURL: "https://sustainability-marketing-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "sustainability-marketing",
+    storageBucket: "sustainability-marketing.firebasestorage.app",
+    messagingSenderId: "75139414179",
+    appId: "1:75139414179:web:0ca42839cd49b9b62e6716"
+  }
+};
+</script>
+<!-- ============ nothing below here needs to be edited ============ -->
+
+<style>/* ============================================================
+   Sustainability Workshop — shared styles
+   Look and feel adapted from the printed slide deck
+   ============================================================ */
+
+:root {
+  --ink: #152045;
+  --ink-soft: #4a5578;
+  --page: #FCFBFD;
+
+  --purple: #5B2AE8;
+  --purple-ink: #4318C4;
+  --purple-fill: #F5F2FE;
+  --purple-note: #DCD4F8;
+  --purple-wash: #EDE7FD;
+
+  --green: #17913C;
+  --green-ink: #0F7A31;
+  --green-fill: #F1FAF2;
+  --green-note: #C9E9BE;
+  --green-wash: #DDF3D8;
+
+  --orange: #F0A02A;
+  --orange-ink: #DE7C0E;
+  --orange-fill: #FFF8EC;
+  --orange-note: #FBD86F;
+  --orange-wash: #FCE9C2;
+
+  --line: #E3E1EC;
+  --shadow: 0 2px 6px rgba(21, 32, 69, .14);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--purple-ink); }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: rgba(252, 251, 253, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: -.01em;
+}
+
+.brand .dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--purple);
+  box-shadow: 14px 0 0 var(--green), 28px 0 0 var(--orange);
+  margin-right: 28px;
+}
+
+.bar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.pill {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.pill.live { border-color: var(--green); color: var(--green-ink); }
+.pill.local { border-color: var(--orange); color: var(--orange-ink); }
+
+.segmented {
+  display: inline-flex;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fff;
+}
+.segmented button {
+  border: 0; background: transparent; cursor: pointer;
+  font: inherit; font-weight: 700; font-size: 13px;
+  padding: 6px 14px; color: var(--ink-soft);
+}
+.segmented button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+.btn {
+  font: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn.primary { background: var(--purple); border-color: var(--purple); color: #fff; }
+.btn.ghost { border-color: var(--line); color: var(--ink-soft); }
+.btn.danger { border-color: #D64545; color: #D64545; }
+.btn:focus-visible, .segmented button:focus-visible, a:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+/* ---------- slide title ---------- */
+.slide-title {
+  text-align: center;
+  font-size: clamp(22px, 3.4vw, 44px);
+  font-weight: 900;
+  letter-spacing: -.02em;
+  margin: 22px 16px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  line-height: 1.15;
+}
+.slide-sub {
+  text-align: center;
+  font-size: clamp(14px, 1.6vw, 20px);
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 0 16px 10px;
+}
+.spark { flex: none; width: clamp(18px, 2vw, 30px); height: auto; color: var(--purple); }
+.spark.flip { transform: scaleX(-1); }
+
+/* ---------- venn stage ---------- */
+#stageWrap { width: 100%; overflow: hidden; }
+#stage {
+  width: 1600px;
+  height: 1060px;
+  position: relative;
+  transform-origin: top left;
+  margin: 0 auto;
+}
+
+.zone {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid;
+}
+.zone.z1 { left: 170px; top: 70px;  width: 720px; height: 560px; border-color: var(--purple); background: rgba(91, 42, 232, .05); }
+.zone.z2 { left: 710px; top: 70px;  width: 720px; height: 560px; border-color: var(--green);  background: rgba(23, 145, 60, .05); }
+.zone.z3 { left: 440px; top: 380px; width: 720px; height: 620px; border-color: var(--orange); background: rgba(240, 160, 42, .06); }
+
+.zone-label {
+  position: absolute;
+  font-weight: 900;
+  font-size: 26px;
+  padding: 4px 16px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.zone-label .count { font-weight: 700; opacity: .65; font-size: 20px; }
+.zone-label.z1 { left: 250px; top: 118px; color: var(--purple-ink); background: var(--purple-wash); }
+.zone-label.z2 { left: 950px; top: 118px; color: var(--green-ink);  background: var(--green-wash); }
+.zone-label.z3 { left: 660px; top: 640px; color: var(--orange-ink); background: var(--orange-wash); }
+
+.zone-prompt {
+  position: absolute;
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 1.25;
+  opacity: .55;
+  text-align: center;
+  pointer-events: none;
+}
+.zone-prompt.z1 { left: 255px; top: 300px; width: 390px; color: var(--purple-ink); }
+.zone-prompt.z2 { left: 955px; top: 300px; width: 390px; color: var(--green-ink); }
+.zone-prompt.z3 { left: 605px; top: 790px; width: 390px; color: var(--orange-ink); }
+.zone-prompt.hidden { display: none; }
+
+.sweetspot {
+  position: absolute;
+  left: 730px; top: 380px;
+  width: 140px; height: 150px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+.sweetspot .q { font-size: 54px; font-weight: 900; line-height: 1; }
+.sweetspot .lbl { font-size: 15px; font-weight: 800; color: var(--ink-soft); }
+
+/* note wells inside each circle */
+.well {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 8px;
+  scrollbar-width: thin;
+}
+.well.z1 { left: 250px; top: 175px; width: 400px; height: 350px; }
+.well.z2 { left: 950px; top: 175px; width: 400px; height: 350px; }
+.well.z3 { left: 595px; top: 695px; width: 410px; height: 285px; }
+.well::-webkit-scrollbar { width: 6px; }
+.well::-webkit-scrollbar-thumb { background: rgba(21,32,69,.18); border-radius: 3px; }
+
+/* ---------- sticky notes ---------- */
+.note {
+  position: relative;
+  width: var(--note-w, 118px);
+  min-height: calc(var(--note-w, 118px) * .74);
+  padding: 10px 10px 12px;
+  font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+  font-size: var(--note-f, 17px);
+  line-height: 1.22;
+  color: #1c2340;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  word-break: break-word;
+  animation: pop .28s ease-out;
+}
+.note.fresh { animation: pop .45s cubic-bezier(.2,1.3,.5,1); }
+@keyframes pop { from { transform: scale(.86) rotate(0deg); opacity: 0; } }
+
+.note.z1 { background: var(--purple-note); }
+.note.z2 { background: var(--green-note); }
+.note.z3 { background: var(--orange-note); }
+
+.note:nth-child(4n+1) { transform: rotate(-1.6deg); }
+.note:nth-child(4n+2) { transform: rotate(1.3deg); }
+.note:nth-child(4n+3) { transform: rotate(-.6deg); }
+.note:nth-child(4n+4) { transform: rotate(2deg); }
+
+.note .who {
+  margin-top: auto;
+  font-size: .78em;
+  opacity: .62;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+}
+.note .kill {
+  position: absolute;
+  top: -8px; right: -8px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px; font-weight: 900; line-height: 1;
+  cursor: pointer;
+  display: none;
+  padding: 0;
+}
+.note:hover .kill, .note.mine .kill, .can-moderate .note .kill { display: block; }
+
+/* ---------- gallery view ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1400px;
+  margin: 18px auto 0;
+  padding: 0 18px;
+}
+.gallery-col { border: 3px solid; border-radius: 22px; padding: 14px; }
+.gallery-col.z1 { border-color: var(--purple); background: var(--purple-fill); }
+.gallery-col.z2 { border-color: var(--green);  background: var(--green-fill); }
+.gallery-col.z3 { border-color: var(--orange); background: var(--orange-fill); }
+.gallery-col h2 { margin: 0 0 4px; font-size: 19px; font-weight: 900; }
+.gallery-col.z1 h2 { color: var(--purple-ink); }
+.gallery-col.z2 h2 { color: var(--green-ink); }
+.gallery-col.z3 h2 { color: var(--orange-ink); }
+.gallery-col p.q { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.gallery-notes { display: flex; flex-wrap: wrap; gap: 12px; }
+.gallery-notes .note { --note-w: 140px; --note-f: 18px; }
+
+.empty {
+  font-size: 14px; font-weight: 700; color: var(--ink-soft);
+  opacity: .8; padding: 8px 2px;
+}
+
+/* ---------- footer prompt pill ---------- */
+.footer-pill {
+  max-width: 1200px;
+  margin: 26px auto 40px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #FFFBEF;
+  padding: 14px 22px;
+  font-weight: 800;
+  font-size: clamp(13px, 1.4vw, 19px);
+  text-align: center;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+.footer-pill.plain { background: #F4F1FE; }
+
+/* ---------- floating add button (mobile) ---------- */
+.fab {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 16px;
+  z-index: 45;
+  box-shadow: 0 6px 18px rgba(91, 42, 232, .35);
+}
+
+/* ---------- modal ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(21, 32, 69, .45);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 14px;
+  overflow-y: auto;
+}
+.overlay.open { display: flex; }
+.sheet {
+  width: min(560px, 100%);
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 18px 50px rgba(21,32,69,.3);
+}
+.sheet h2 { margin: 0 0 4px; font-size: 22px; font-weight: 900; }
+.sheet p.hint { margin: 0 0 16px; font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+
+.field { margin-bottom: 16px; }
+.field > label {
+  display: block; font-weight: 800; font-size: 14px; margin-bottom: 6px;
+}
+.choices { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.choice {
+  display: flex; gap: 10px; align-items: flex-start;
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  cursor: pointer;
+  background: #fff;
+  text-align: left;
+  font: inherit;
+}
+.choice .nm { font-weight: 900; font-size: 15px; display: block; }
+.choice .ds { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+.choice .swatch { width: 20px; height: 20px; border-radius: 6px; flex: none; margin-top: 2px; }
+.choice[aria-pressed="true"].c1 { border-color: var(--purple); background: var(--purple-fill); }
+.choice[aria-pressed="true"].c2 { border-color: var(--green);  background: var(--green-fill); }
+.choice[aria-pressed="true"].c3 { border-color: var(--orange); background: var(--orange-fill); }
+.choice.c1 .swatch { background: var(--purple-note); }
+.choice.c2 .swatch { background: var(--green-note); }
+.choice.c3 .swatch { background: var(--orange-note); }
+
+input[type="text"], textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 3px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  resize: vertical;
+}
+.counter { font-size: 12px; font-weight: 700; color: var(--ink-soft); text-align: right; margin-top: 4px; }
+.sheet-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.formerror { color: #C02626; font-weight: 800; font-size: 14px; margin: 0 0 12px; display: none; }
+.formerror.show { display: block; }
+
+/* ---------- activity 2 cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1500px;
+  margin: 18px auto 0;
+  padding: 0 18px;
+}
+.card {
+  position: relative;
+  border: 3px solid;
+  border-radius: 20px;
+  padding: 16px 18px 14px;
+  background: #fff;
+}
+.card.c1 { border-color: var(--purple); }
+.card.c2 { border-color: var(--green); }
+.card.c3 { border-color: var(--orange); }
+.card .badge {
+  position: absolute; top: -14px; left: 16px;
+  width: 30px; height: 30px; border-radius: 50%;
+  color: #fff; font-weight: 900; font-size: 15px;
+  display: grid; place-items: center;
+}
+.card.c1 .badge { background: var(--purple); }
+.card.c2 .badge { background: var(--green); }
+.card.c3 .badge { background: var(--orange); }
+.card h3 { margin: 4px 0 12px; font-size: 19px; font-weight: 900; text-align: center; }
+.row { display: grid; grid-template-columns: 74px 1fr; gap: 10px; margin-bottom: 8px; align-items: start; }
+.tag {
+  font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 999px; text-align: center;
+}
+.tag.me { background: var(--purple-wash); color: var(--purple-ink); }
+.tag.market { background: var(--green-wash); color: var(--green-ink); }
+.tag.world { background: var(--orange-wash); color: var(--orange-ink); }
+.row .val { font-size: 15px; font-weight: 600; line-height: 1.35; }
+.card .rule { border: 0; border-top: 2px solid var(--line); margin: 12px 0 10px; }
+.card .tagline { font-size: 15px; font-weight: 800; text-align: center; }
+.card .by { font-size: 12px; font-weight: 700; color: var(--ink-soft); text-align: center; margin-top: 6px; }
+.card .kill {
+  position: absolute; top: -12px; right: -10px;
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid var(--ink); background: #fff; color: var(--ink);
+  font-weight: 900; cursor: pointer; display: none; line-height: 1; padding: 0;
+}
+.card:hover .kill, .card.mine .kill, .can-moderate .card .kill { display: block; }
+.card.seed { background: #FBFAFF; }
+.card .seedmark {
+  position: absolute; top: -12px; right: 14px;
+  font-size: 11px; font-weight: 900; letter-spacing: .04em;
+  background: var(--ink); color: #fff; padding: 3px 9px; border-radius: 999px;
+}
+
+/* mini venn for activity 2 */
+.minivenn { position: relative; width: 460px; height: 250px; margin: 10px auto 6px; }
+.minivenn .mz { position: absolute; border-radius: 50%; border: 3px solid; }
+.minivenn .mz.a { left: 0;   top: 0;  width: 260px; height: 175px; border-color: var(--purple); background: rgba(91,42,232,.05); }
+.minivenn .mz.b { left: 200px; top: 0; width: 260px; height: 175px; border-color: var(--green);  background: rgba(23,145,60,.05); }
+.minivenn .mz.c { left: 100px; top: 75px; width: 260px; height: 175px; border-color: var(--orange); background: rgba(240,160,42,.06); }
+.minivenn .ml { position: absolute; font-weight: 900; font-size: 19px; padding: 2px 10px; border-radius: 8px; }
+.minivenn .ml.a { left: 68px;  top: 26px; color: var(--purple-ink); background: var(--purple-wash); }
+.minivenn .ml.b { left: 300px; top: 26px; color: var(--green-ink);  background: var(--green-wash); }
+.minivenn .ml.c { left: 178px; top: 205px; color: var(--orange-ink); background: var(--orange-wash); }
+.minivenn .ms {
+  position: absolute; left: 185px; top: 62px; width: 90px; text-align: center;
+  font-weight: 900; font-size: 13px; line-height: 1.1;
+}
+.minivenn .ms .q { font-size: 26px; display: block; }
+
+/* ---------- landing page ---------- */
+.hero { max-width: 1000px; margin: 0 auto; padding: 34px 20px 0; text-align: center; }
+.hero h1 { font-size: clamp(28px, 5vw, 52px); font-weight: 900; letter-spacing: -.02em; margin: 0 0 8px; }
+.hero .lede { font-size: clamp(15px, 2vw, 20px); font-weight: 700; color: var(--ink-soft); margin: 0 auto 26px; max-width: 640px; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; padding: 0 20px 10px; }
+.tile {
+  border: 3px solid; border-radius: 24px; padding: 22px; text-align: left;
+  text-decoration: none; color: inherit; display: block;
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.tile:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(21,32,69,.12); }
+.tile.a { border-color: var(--purple); background: var(--purple-fill); }
+.tile.b { border-color: var(--orange); background: var(--orange-fill); }
+.tile .eyebrow { font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.tile.a .eyebrow { color: var(--purple-ink); }
+.tile.b .eyebrow { color: var(--orange-ink); }
+.tile h2 { margin: 6px 0 8px; font-size: 24px; font-weight: 900; }
+.tile p { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--ink-soft); }
+.tile .go { font-weight: 900; font-size: 15px; }
+
+.qr-wrap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; margin: 26px auto 0; padding: 0 20px; }
+.qr-card { border: 3px solid var(--line); border-radius: 22px; padding: 18px; text-align: center; background: #fff; }
+.qr-card h3 { margin: 0 0 10px; font-size: 16px; font-weight: 900; }
+.qr-card canvas, .qr-card img { width: 190px; height: 190px; display: block; margin: 0 auto 10px; }
+.qr-card .url { font-size: 12px; font-weight: 700; color: var(--ink-soft); word-break: break-all; }
+
+.setup-warn {
+  max-width: 1000px; margin: 22px auto 0; padding: 14px 18px;
+  border: 3px solid var(--orange); border-radius: 16px; background: var(--orange-fill);
+  font-size: 14px; font-weight: 700; color: var(--ink);
+}
+.setup-warn code { background: #fff; padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .gallery, .cards, .tiles, .qr-wrap { grid-template-columns: 1fr; }
+  .footer-pill { margin: 20px 14px 90px; }
+}
+@media (max-width: 700px) {
+  .topbar { padding: 8px 12px; gap: 6px; }
+  .brand span.long { display: none; }
+  .row { grid-template-columns: 68px 1fr; }
+  .pill { font-size: 12px; padding: 4px 9px; }
+  #addBtnTop { display: none; }
+  .slide-title { margin-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  .topbar, .fab, .overlay, .btn { display: none !important; }
+}
+
+
+/* ---------- single-file view switching ---------- */
+.view { display: none; }
+.view.active { display: block; }
+.opt { font-weight: 600; color: var(--ink-soft); }
+.nextstep { text-align: center; margin: 0 16px 90px; font-weight: 800; font-size: 15px; }
+.nextstep a { text-decoration: none; border-bottom: 3px solid var(--purple-wash); padding-bottom: 2px; }
+.seedrow { text-align: center; margin: 6px 16px 2px; }
+.hosttools { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.hosttools .btn { text-align: center; }
+/* ---------- present mode, for the classroom screen ---------- */
+body.present .topbar,
+body.present .fab,
+body.present .nextstep,
+body.present .seedrow,
+body.present .footer-pill { display: none !important; }
+body.present { overflow: hidden; }
+body.present .slide-title { margin-top: 14px; margin-bottom: 0; }
+body.present #stageWrap { display: flex; justify-content: center; }
+
+#presentBar {
+  position: fixed;
+  right: 14px; bottom: 14px;
+  z-index: 50;
+  display: flex; align-items: center; gap: 10px;
+  opacity: .18;
+  transition: opacity .2s ease;
+}
+#presentBar:hover, #presentBar:focus-within { opacity: 1; }
+#presentBar .pcount {
+  font-weight: 900; font-size: 15px; color: var(--ink-soft);
+  background: #fff; border: 2px solid var(--line);
+  border-radius: 999px; padding: 6px 14px;
+}
+body.present .note.fresh { animation: land .7s cubic-bezier(.2,1.3,.5,1); }
+@keyframes land {
+  0%   { transform: scale(.5) translateY(-30px); opacity: 0; }
+  60%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.topbar nav.segmented { order: 3; }
+@media (min-width: 900px) { .topbar nav.segmented { order: 0; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <span>Sustainability workshop</span>
+  </div>
+
+  <nav class="segmented" aria-label="Choose an activity">
+    <button data-go="home" aria-pressed="true">Home</button>
+    <button data-go="a1" aria-pressed="false">Activity 1</button>
+    <button data-go="a2" aria-pressed="false">Activity 2</button>
+  </nav>
+
+  <div class="bar-actions">
+    <span class="pill" id="modePill">connecting…</span>
+    <span class="pill" id="countPill" hidden>0</span>
+    <div class="segmented" id="viewToggle" role="group" aria-label="Change layout" hidden>
+      <button id="viewBoard" aria-pressed="true">Board</button>
+      <button id="viewList" aria-pressed="false">List</button>
+    </div>
+    <button class="btn ghost" id="presentBtn" hidden>Present</button>
+    <button class="btn ghost" id="hostBtn">Facilitator</button>
+    <button class="btn primary" id="addBtnTop" hidden>Add</button>
+  </div>
+</header>
+
+<!-- ======================= HOME ======================= -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <h1>Two activities. One shared board.</h1>
+    <p class="lede">Scan a code or tap an activity below. Post as many notes as you like, and watch the room fill up in real time.</p>
+  </div>
+
+  <div class="tiles">
+    <a class="tile a" href="#a1">
+      <span class="eyebrow">Activity 1</span>
+      <h2>Place your sticky notes on the rings</h2>
+      <p>What does sustainability mean for your daily life, for the brands you buy from, and for the future? Post a note into the circle it belongs to.</p>
+      <span class="go">Open the board →</span>
+    </a>
+    <a class="tile b" href="#a2">
+      <span class="eyebrow">Activity 2</span>
+      <h2>What can the ? look like</h2>
+      <p>Name one everyday choice that works for you, for brands, and for the planet at once. Six worked examples are on the page to get you started.</p>
+      <span class="go">Open the builder →</span>
+    </a>
+  </div>
+
+  <div class="qr-wrap">
+    <div class="qr-card">
+      <h3>Activity 1 — sticky notes</h3>
+      <div id="qr1"></div>
+      <p class="url" id="url1"></p>
+    </div>
+    <div class="qr-card">
+      <h3>Activity 2 — sweet spot</h3>
+      <div id="qr2"></div>
+      <p class="url" id="url2"></p>
+    </div>
+  </div>
+
+  <div class="setup-warn" id="setupWarn" hidden>
+    <strong>Solo mode is on.</strong> Notes stay on each person's own device and nobody sees anybody else's.
+    Open this file, find the block marked <code>EDIT ONLY THIS BLOCK</code>, and paste your Firebase
+    <code>databaseURL</code> to turn on the shared live board.
+  </div>
+
+  <div class="footer-pill">
+    <span aria-hidden="true">🌍</span>
+    Where do my personal values, the market's demands, and the planet's needs intersect?
+    <span aria-hidden="true">🌱</span>
+  </div>
+</section>
+
+<!-- ======================= ACTIVITY 1 ======================= -->
+<section class="view" id="view-a1">
+  <h1 class="slide-title">
+    <svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h8M3 12h6M3 19h8"/></svg>
+    Place your sticky notes on the rings that resonate with you.
+    <svg class="spark flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h8M3 12h6M3 19h8"/></svg>
+  </h1>
+
+  <div id="stageWrap">
+    <div id="stage">
+      <div class="zone z1"></div>
+      <div class="zone z2"></div>
+      <div class="zone z3"></div>
+
+      <div class="zone-label z1">Zone 1 – The Me Circle <span class="count" id="c1">0</span></div>
+      <div class="zone-label z2">Zone 2 – The Market Circle <span class="count" id="c2">0</span></div>
+      <div class="zone-label z3">Zone 3 – The World Circle <span class="count" id="c3">0</span></div>
+
+      <div class="zone-prompt z1" id="p1">What does sustainability mean for my daily life?</div>
+      <div class="zone-prompt z2" id="p2">What does sustainability mean for the brands I buy from?</div>
+      <div class="zone-prompt z3" id="p3">What does sustainability mean for the future?</div>
+
+      <div class="sweetspot">
+        <span class="lbl">Sweet spot</span>
+        <span class="q">?</span>
+      </div>
+
+      <div class="well z1" id="w1"></div>
+      <div class="well z2" id="w2"></div>
+      <div class="well z3" id="w3"></div>
+    </div>
+  </div>
+
+  <div class="gallery" id="gallery" hidden>
+    <div class="gallery-col z1">
+      <h2>Zone 1 – The Me Circle</h2>
+      <p class="q">What does sustainability mean for my daily life?</p>
+      <div class="gallery-notes" id="g1"></div>
+    </div>
+    <div class="gallery-col z2">
+      <h2>Zone 2 – The Market Circle</h2>
+      <p class="q">What does sustainability mean for the brands I buy from?</p>
+      <div class="gallery-notes" id="g2"></div>
+    </div>
+    <div class="gallery-col z3">
+      <h2>Zone 3 – The World Circle</h2>
+      <p class="q">What does sustainability mean for the future?</p>
+      <div class="gallery-notes" id="g3"></div>
+    </div>
+  </div>
+
+  <div class="footer-pill">
+    <span aria-hidden="true">🌍</span>
+    Where do my personal values, the market's demands, and the planet's needs intersect?
+    <span aria-hidden="true">🌱</span>
+  </div>
+
+  <p class="nextstep"><a href="#a2">Done here? Go to Activity 2 — the sweet spot →</a></p>
+</section>
+
+<!-- ======================= ACTIVITY 2 ======================= -->
+<section class="view" id="view-a2">
+  <h1 class="slide-title">
+    <svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h8M3 12h6M3 19h8"/></svg>
+    What can the ? look like?
+    <svg class="spark flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h8M3 12h6M3 19h8"/></svg>
+  </h1>
+  <p class="slide-sub">Simple examples of the sweet spot</p>
+
+  <div class="minivenn" aria-hidden="true">
+    <div class="mz a"></div>
+    <div class="mz b"></div>
+    <div class="mz c"></div>
+    <div class="ml a">Me</div>
+    <div class="ml b">Market</div>
+    <div class="ml c">World</div>
+    <div class="ms">Sweet spot<span class="q">?</span></div>
+  </div>
+
+  <p class="seedrow"><button class="btn ghost" id="seedBtn">Hide the six examples</button></p>
+
+  <section class="cards" id="seedCards" aria-label="Six worked examples"></section>
+  <section class="cards" id="liveCards" aria-label="Examples from the room"></section>
+
+  <div class="footer-pill plain">
+    <span aria-hidden="true">💭</span>
+    Which example is closest to your life? Can you think of your own sweet spot example?
+    <span aria-hidden="true">💜</span>
+  </div>
+
+  <p class="nextstep"><a href="#a1">Back to Activity 1 — the three circles</a></p>
+</section>
+
+<button class="btn primary fab" id="addBtnFab" hidden>Add</button>
+
+<div id="presentBar" hidden>
+  <span class="pcount" id="presentCount"></span>
+  <button class="btn ghost" id="presentExit">Exit present mode</button>
+</div>
+
+<!-- ======================= ADD A NOTE ======================= -->
+<div class="overlay" id="noteOverlay" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+  <div class="sheet">
+    <h2 id="noteTitle">Add a sticky note</h2>
+    <p class="hint">One idea per note. Add as many as you like.</p>
+    <p class="formerror" id="noteError"></p>
+
+    <div class="field">
+      <label id="zoneLabel">Which circle does it belong to?</label>
+      <div class="choices" role="group" aria-labelledby="zoneLabel">
+        <button type="button" class="choice c1" data-zone="1" aria-pressed="false">
+          <span class="swatch" aria-hidden="true"></span>
+          <span><span class="nm">Zone 1 – The Me Circle</span><span class="ds">What sustainability means for my daily life</span></span>
+        </button>
+        <button type="button" class="choice c2" data-zone="2" aria-pressed="false">
+          <span class="swatch" aria-hidden="true"></span>
+          <span><span class="nm">Zone 2 – The Market Circle</span><span class="ds">What it means for the brands I buy from</span></span>
+        </button>
+        <button type="button" class="choice c3" data-zone="3" aria-pressed="false">
+          <span class="swatch" aria-hidden="true"></span>
+          <span><span class="nm">Zone 3 – The World Circle</span><span class="ds">What it means for the future</span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="noteText">Your note</label>
+      <textarea id="noteText" rows="3" maxlength="90" placeholder="e.g. Reducing my plastic use."></textarea>
+      <div class="counter"><span id="noteCount">0</span>/90</div>
+    </div>
+
+    <div class="field">
+      <label for="noteName">Your name <span class="opt">(optional)</span></label>
+      <input type="text" id="noteName" maxlength="24" placeholder="First name or leave blank">
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn ghost" id="noteCancel">Cancel</button>
+      <button class="btn primary" id="noteSave">Post to the board</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= ADD AN EXAMPLE ======================= -->
+<div class="overlay" id="cardOverlay" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+  <div class="sheet">
+    <h2 id="cardTitle">Your sweet spot example</h2>
+    <p class="hint">One everyday choice that works for you, for brands, and for the planet at the same time.</p>
+    <p class="formerror" id="cardError"></p>
+
+    <div class="field">
+      <label for="fTitle">The choice</label>
+      <input type="text" id="fTitle" maxlength="46" placeholder="e.g. Refill water bottle">
+    </div>
+    <div class="field">
+      <label for="fMe">Me</label>
+      <input type="text" id="fMe" maxlength="110" placeholder="e.g. I carry my own bottle.">
+    </div>
+    <div class="field">
+      <label for="fMarket">Market</label>
+      <input type="text" id="fMarket" maxlength="110" placeholder="e.g. I support brands with refill stations.">
+    </div>
+    <div class="field">
+      <label for="fWorld">World</label>
+      <input type="text" id="fWorld" maxlength="110" placeholder="e.g. Less plastic waste.">
+    </div>
+    <div class="field">
+      <label for="fLine">Why it is a sweet spot <span class="opt">(optional)</span></label>
+      <input type="text" id="fLine" maxlength="60" placeholder="e.g. Good for me, brands, and the planet.">
+    </div>
+    <div class="field">
+      <label for="fName">Your name <span class="opt">(optional)</span></label>
+      <input type="text" id="fName" maxlength="24" placeholder="First name or leave blank">
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn ghost" id="cardCancel">Cancel</button>
+      <button class="btn primary" id="cardSave">Share with the room</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= FACILITATOR ======================= -->
+<div class="overlay" id="hostOverlay" role="dialog" aria-modal="true" aria-labelledby="hostTitle">
+  <div class="sheet">
+    <h2 id="hostTitle">Facilitator controls</h2>
+    <p class="hint" id="hostHint">Enter the passcode to unlock moderation.</p>
+    <p class="formerror" id="hostError"></p>
+
+    <div class="field" id="hostLockRow">
+      <label for="hostCode">Passcode</label>
+      <input type="text" id="hostCode" autocomplete="off" placeholder="Passcode">
+    </div>
+
+    <div class="field" id="hostToolsRow" hidden>
+      <div class="hosttools">
+        <button class="btn" id="exp1">Download Activity 1 notes (CSV)</button>
+        <button class="btn" id="exp2">Download Activity 2 examples (CSV)</button>
+        <button class="btn ghost" id="hostPrompts">Hide the circle questions</button>
+        <button class="btn danger" id="clr1">Clear Activity 1 board</button>
+        <button class="btn danger" id="clr2">Clear Activity 2 examples</button>
+      </div>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn ghost" id="hostClose">Close</button>
+      <button class="btn primary" id="hostUnlock">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="module">
+/* ===================================================================
+   Everything below is the working code. No edits needed.
+   =================================================================== */
+
+const CFG = window.WORKSHOP_CONFIG || {};
+const EVENT = (CFG.eventCode || "default").replace(/[^a-zA-Z0-9-_]/g, "-");
+const CLOUD = !!(CFG.firebase && CFG.firebase.databaseURL);
+const $ = function (id) { return document.getElementById(id); };
+
+/* ---------- tiny storage helpers ---------- */
+function readLocal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function writeLocal(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+
+const ME = (function () {
+  let id = readLocal("ws-participant-id");
+  if (!id) { id = "p_" + Math.random().toString(36).slice(2, 10); writeLocal("ws-participant-id", id); }
+  return id;
+})();
+const savedName = function () { return readLocal("ws-name") || ""; };
+const rememberName = function (n) { writeLocal("ws-name", n || ""); };
+
+function isHost() { try { return sessionStorage.getItem("ws-host") === EVENT; } catch (e) { return false; } }
+function unlockHost(code) {
+  if (!code || code !== CFG.hostPasscode) return false;
+  try { sessionStorage.setItem("ws-host", EVENT); } catch (e) { /* ignore */ }
+  return true;
+}
+
+function escapeHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function tidy(s, max) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, max); }
+
+let lastPost = 0;
+function tooFast() {
+  const now = Date.now();
+  if (now - lastPost < 2500) return true;
+  lastPost = now;
+  return false;
+}
+
+function downloadCsv(filename, rows) {
+  const body = rows.map(function (row) {
+    return row.map(function (cell) {
+      return '"' + String(cell == null ? "" : cell).replace(/"/g, '""') + '"';
+    }).join(",");
+  }).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + body], { type: "text/csv;charset=utf-8" }));
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- data layer ---------- */
+let fbDb = null, fbMod = null;
+async function firebaseReady() {
+  if (fbDb) return;
+  const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+  const [appMod, dbMod] = await Promise.all([
+    import(base + "firebase-app.js"),
+    import(base + "firebase-database.js")
+  ]);
+  fbMod = dbMod;
+  fbDb = dbMod.getDatabase(appMod.initializeApp(CFG.firebase));
+}
+
+async function createStore(boardName) {
+  if (CLOUD) {
+    await firebaseReady();
+    const path = "events/" + EVENT + "/" + boardName;
+    const listRef = fbMod.ref(fbDb, path);
+    return {
+      mode: "cloud",
+      subscribe(cb) {
+        fbMod.onValue(listRef, function (snap) {
+          const raw = snap.val() || {};
+          const items = Object.keys(raw).map(function (id) { return Object.assign({ id: id }, raw[id]); });
+          items.sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+          cb(items);
+        }, function (err) { console.error("Realtime Database read failed:", err); cb([]); });
+      },
+      async add(item) { item.createdAt = Date.now(); item.author = ME; await fbMod.push(listRef, item); },
+      async remove(id) { await fbMod.remove(fbMod.ref(fbDb, path + "/" + id)); },
+      async clearAll() { await fbMod.set(listRef, null); }
+    };
+  }
+
+  const key = "ws-solo-" + EVENT + "-" + boardName;
+  const listeners = [];
+  let mem = [];
+  function read() {
+    const raw = readLocal(key);
+    if (raw) { try { return JSON.parse(raw); } catch (e) { return []; } }
+    return mem;
+  }
+  function write(items) {
+    mem = items;
+    writeLocal(key, JSON.stringify(items));
+    listeners.forEach(function (fn) { fn(items.slice()); });
+  }
+  window.addEventListener("storage", function (e) {
+    if (e.key === key) { const items = read(); listeners.forEach(function (fn) { fn(items.slice()); }); }
+  });
+  return {
+    mode: "solo",
+    subscribe(cb) { listeners.push(cb); cb(read()); },
+    async add(item) {
+      item.createdAt = Date.now(); item.author = ME;
+      item.id = "n_" + Math.random().toString(36).slice(2, 10);
+      const items = read(); items.push(item); write(items);
+    },
+    async remove(id) { write(read().filter(function (n) { return n.id !== id; })); },
+    async clearAll() { write([]); }
+  };
+}
+
+/* =================================================================
+   ACTIVITY 1 — the three circles
+   ================================================================= */
+const ZONE_NAMES = {
+  "1": "Zone 1 – The Me Circle",
+  "2": "Zone 2 – The Market Circle",
+  "3": "Zone 3 – The World Circle"
+};
+
+let store1 = null, notes = [], selectedZone = null, promptsHidden = false;
+const seen = new Set();
+
+const stage = $("stage"), stageWrap = $("stageWrap");
+function fitStage() {
+  if (stageWrap.hidden || !stageWrap.clientWidth) return;
+  let scale = stageWrap.clientWidth / 1600;
+  if (document.body.classList.contains("present")) {
+    const room = window.innerHeight - stageWrap.getBoundingClientRect().top - 20;
+    scale = Math.min(scale, room / 1060);
+  } else {
+    scale = Math.min(scale, 1);
+  }
+  stage.style.transform = "scale(" + scale + ")";
+  stage.style.marginLeft = Math.max(0, (stageWrap.clientWidth - 1600 * scale) / 2) + "px";
+  stageWrap.style.height = (1060 * scale) + "px";
+}
+window.addEventListener("resize", fitStage);
+
+function noteSize(count) {
+  if (count <= 6) return { w: 118, f: 17 };
+  if (count <= 12) return { w: 104, f: 15.5 };
+  if (count <= 24) return { w: 92, f: 14 };
+  return { w: 82, f: 12.5 };
+}
+
+function noteHtml(n, zone, size) {
+  const canRemove = isHost() || n.author === ME;
+  const style = size ? ' style="--note-w:' + size.w + 'px;--note-f:' + size.f + 'px"' : "";
+  return '<div class="note z' + zone + (canRemove ? " mine" : "") + (seen.has(n.id) ? "" : " fresh") + '"' + style + '>' +
+    '<div>' + escapeHtml(n.text) + '</div>' +
+    (n.name ? '<div class="who">— ' + escapeHtml(n.name) + '</div>' : '') +
+    (canRemove ? '<button class="kill" data-kill1="' + n.id + '" title="Remove this note" aria-label="Remove this note">×</button>' : '') +
+    '</div>';
+}
+
+function render1() {
+  [1, 2, 3].forEach(function (z) {
+    const inZone = notes.filter(function (n) { return String(n.zone) === String(z); });
+    const size = noteSize(inZone.length);
+    $("w" + z).innerHTML = inZone.map(function (n) { return noteHtml(n, z, size); }).join("");
+    $("g" + z).innerHTML = inZone.length
+      ? inZone.map(function (n) { return noteHtml(n, z, null); }).join("")
+      : '<p class="empty">No notes yet. Yours can be the first.</p>';
+    $("c" + z).textContent = inZone.length;
+    $("p" + z).classList.toggle("hidden", inZone.length > 0 || promptsHidden);
+  });
+  notes.forEach(function (n) { seen.add(n.id); });
+  if (current === "a1") { paintCount(); paintPresentCount(); }
+}
+
+function setLayout(board) {
+  stageWrap.hidden = !board;
+  $("gallery").hidden = board;
+  $("viewBoard").setAttribute("aria-pressed", String(board));
+  $("viewList").setAttribute("aria-pressed", String(!board));
+  if (board) fitStage();
+}
+$("viewBoard").addEventListener("click", function () { setLayout(true); });
+$("viewList").addEventListener("click", function () { setLayout(false); });
+
+function openNote() {
+  $("noteError").classList.remove("show");
+  $("noteName").value = savedName();
+  $("noteOverlay").classList.add("open");
+  $("noteText").focus();
+}
+function closeNote() { $("noteOverlay").classList.remove("open"); }
+$("noteCancel").addEventListener("click", closeNote);
+$("noteOverlay").addEventListener("click", function (e) { if (e.target === $("noteOverlay")) closeNote(); });
+
+document.querySelectorAll(".choice").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    selectedZone = btn.getAttribute("data-zone");
+    document.querySelectorAll(".choice").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+  });
+});
+$("noteText").addEventListener("input", function () { $("noteCount").textContent = $("noteText").value.length; });
+
+$("noteSave").addEventListener("click", async function () {
+  const text = tidy($("noteText").value, 90);
+  const name = tidy($("noteName").value, 24);
+  const err = $("noteError");
+  if (!selectedZone) { err.textContent = "Pick a circle first."; err.classList.add("show"); return; }
+  if (text.length < 2) { err.textContent = "Write a few words for your note."; err.classList.add("show"); return; }
+  if (tooFast()) { err.textContent = "Give it a couple of seconds, then post again."; err.classList.add("show"); return; }
+  if (!store1) { err.textContent = "Still connecting to the board. Try again in a moment."; err.classList.add("show"); return; }
+  rememberName(name);
+  $("noteSave").disabled = true;
+  try {
+    await store1.add({ zone: selectedZone, text: text, name: name });
+    $("noteText").value = ""; $("noteCount").textContent = "0";
+    closeNote();
+  } catch (e) {
+    err.textContent = "That did not save. Check your connection and try again."; err.classList.add("show");
+  } finally { $("noteSave").disabled = false; }
+});
+
+/* =================================================================
+   ACTIVITY 2 — the sweet spot
+   ================================================================= */
+const SEEDS = [
+  { icon: "💧", title: "Refill water bottle", me: "I carry my own bottle.", market: "I support brands with refill stations.", world: "Less plastic waste.", line: "Good for me, brands, and the planet." },
+  { icon: "👕", title: "Buy second-hand clothes", me: "I save money and buy less new clothing.", market: "I support resale and thrift businesses.", world: "Less waste and lower carbon impact.", line: "A practical sweet spot choice." },
+  { icon: "🌿", title: "Choose products with less packaging", me: "I bring my own bag and avoid extra packaging.", market: "I buy from brands that reduce packaging.", world: "Less trash and less resource use.", line: "A simple everyday sweet spot." },
+  { icon: "🌱", title: "Eat less meat sometimes", me: "I choose one or two meat-free meals each week.", market: "I support brands and restaurants with plant-based options.", world: "Lower emissions and lower resource use.", line: "Small habit, wider impact." },
+  { icon: "🔧", title: "Use products longer", me: "I repair and keep my phone, clothes, or shoes longer.", market: "I buy durable products from responsible brands.", world: "Less waste, especially e-waste.", line: "Longer use creates shared value." },
+  { icon: "🤝", title: "Buy from ethical local brands", me: "I choose products that fit my values.", market: "I support honest local businesses.", world: "Supports communities and reduces transport impact.", line: "Personal values meet wider impact." }
+];
+
+let store2 = null, cards = [], showSeeds = true;
+
+function cardHtml(c, index, seed) {
+  const colour = "c" + ((index % 3) + 1);
+  const canRemove = !seed && (isHost() || c.author === ME);
+  return '<article class="card ' + colour + (seed ? " seed" : "") + (canRemove ? " mine" : "") + '">' +
+    '<span class="badge">' + (index + 1) + '</span>' +
+    (seed ? '<span class="seedmark">EXAMPLE</span>' : '') +
+    (canRemove ? '<button class="kill" data-kill2="' + c.id + '" title="Remove this example" aria-label="Remove this example">×</button>' : '') +
+    '<h3>' + (c.icon ? escapeHtml(c.icon) + " " : "") + escapeHtml(c.title) + '</h3>' +
+    '<div class="row"><span class="tag me">Me</span><span class="val">' + escapeHtml(c.me) + '</span></div>' +
+    '<div class="row"><span class="tag market">Market</span><span class="val">' + escapeHtml(c.market) + '</span></div>' +
+    '<div class="row"><span class="tag world">World</span><span class="val">' + escapeHtml(c.world) + '</span></div>' +
+    (c.line ? '<hr class="rule"><p class="tagline">' + escapeHtml(c.line) + '</p>' : '') +
+    (c.name ? '<p class="by">shared by ' + escapeHtml(c.name) + '</p>' : '') +
+    '</article>';
+}
+
+function render2() {
+  $("seedCards").innerHTML = showSeeds ? SEEDS.map(function (c, i) { return cardHtml(c, i, true); }).join("") : "";
+  $("seedCards").hidden = !showSeeds;
+  $("liveCards").innerHTML = cards.length
+    ? cards.map(function (c, i) { return cardHtml(c, i, false); }).join("")
+    : '<p class="empty">No examples from the room yet. Add the first one.</p>';
+  if (current === "a2") { paintCount(); paintPresentCount(); }
+}
+
+$("seedBtn").addEventListener("click", function () {
+  showSeeds = !showSeeds;
+  $("seedBtn").textContent = showSeeds ? "Hide the six examples" : "Show the six examples";
+  render2();
+});
+
+function openCard() {
+  $("cardError").classList.remove("show");
+  $("fName").value = savedName();
+  $("cardOverlay").classList.add("open");
+  $("fTitle").focus();
+}
+function closeCard() { $("cardOverlay").classList.remove("open"); }
+$("cardCancel").addEventListener("click", closeCard);
+$("cardOverlay").addEventListener("click", function (e) { if (e.target === $("cardOverlay")) closeCard(); });
+
+$("cardSave").addEventListener("click", async function () {
+  const item = {
+    title: tidy($("fTitle").value, 46),
+    me: tidy($("fMe").value, 110),
+    market: tidy($("fMarket").value, 110),
+    world: tidy($("fWorld").value, 110),
+    line: tidy($("fLine").value, 60),
+    name: tidy($("fName").value, 24)
+  };
+  const err = $("cardError");
+  if (!item.title) { err.textContent = "Give your example a short name."; err.classList.add("show"); return; }
+  if (!item.me || !item.market || !item.world) {
+    err.textContent = "Fill in Me, Market and World so the sweet spot is visible."; err.classList.add("show"); return;
+  }
+  if (tooFast()) { err.textContent = "Give it a couple of seconds, then share again."; err.classList.add("show"); return; }
+  if (!store2) { err.textContent = "Still connecting to the board. Try again in a moment."; err.classList.add("show"); return; }
+  rememberName(item.name);
+  $("cardSave").disabled = true;
+  try {
+    await store2.add(item);
+    ["fTitle", "fMe", "fMarket", "fWorld", "fLine"].forEach(function (id) { $(id).value = ""; });
+    closeCard();
+  } catch (e) {
+    err.textContent = "That did not save. Check your connection and try again."; err.classList.add("show");
+  } finally { $("cardSave").disabled = false; }
+});
+
+/* ---------- deletions for both boards ---------- */
+document.addEventListener("click", function (e) {
+  const k1 = e.target.closest("[data-kill1]");
+  if (k1) {
+    const id = k1.getAttribute("data-kill1");
+    const t = notes.find(function (n) { return n.id === id; });
+    if (t && store1 && (isHost() || t.author === ME) && confirm("Remove this note?")) store1.remove(id);
+    return;
+  }
+  const k2 = e.target.closest("[data-kill2]");
+  if (k2) {
+    const id = k2.getAttribute("data-kill2");
+    const t = cards.find(function (c) { return c.id === id; });
+    if (t && store2 && (isHost() || t.author === ME) && confirm("Remove this example?")) store2.remove(id);
+  }
+});
+
+/* =================================================================
+   FACILITATOR
+   ================================================================= */
+function paintHostState() {
+  const on = isHost();
+  $("hostToolsRow").hidden = !on;
+  $("hostLockRow").hidden = on;
+  $("hostUnlock").hidden = on;
+  $("hostHint").textContent = on ? "Moderation is on for this browser tab." : "Enter the passcode to unlock moderation.";
+  document.body.classList.toggle("can-moderate", on);
+}
+$("hostBtn").addEventListener("click", function () {
+  paintHostState();
+  $("hostError").classList.remove("show");
+  $("hostOverlay").classList.add("open");
+});
+$("hostClose").addEventListener("click", function () { $("hostOverlay").classList.remove("open"); });
+$("hostUnlock").addEventListener("click", function () {
+  if (unlockHost($("hostCode").value.trim())) { paintHostState(); render1(); render2(); }
+  else { $("hostError").textContent = "That passcode did not match."; $("hostError").classList.add("show"); }
+});
+$("hostPrompts").addEventListener("click", function () {
+  promptsHidden = !promptsHidden;
+  $("hostPrompts").textContent = promptsHidden ? "Show the circle questions" : "Hide the circle questions";
+  render1();
+});
+$("clr1").addEventListener("click", function () {
+  if (store1 && prompt("Type CLEAR to delete every note on the Activity 1 board.") === "CLEAR") store1.clearAll();
+});
+$("clr2").addEventListener("click", function () {
+  if (store2 && prompt("Type CLEAR to delete every shared Activity 2 example.") === "CLEAR") store2.clearAll();
+});
+$("exp1").addEventListener("click", function () {
+  const rows = [["Zone", "Note", "Name", "Posted"]];
+  notes.forEach(function (n) {
+    rows.push([ZONE_NAMES[n.zone] || n.zone, n.text, n.name || "", new Date(n.createdAt || 0).toISOString()]);
+  });
+  downloadCsv(EVENT + "-activity1-notes.csv", rows);
+});
+$("exp2").addEventListener("click", function () {
+  const rows = [["Choice", "Me", "Market", "World", "Why it is a sweet spot", "Name", "Posted"]];
+  cards.forEach(function (c) {
+    rows.push([c.title, c.me, c.market, c.world, c.line || "", c.name || "", new Date(c.createdAt || 0).toISOString()]);
+  });
+  downloadCsv(EVENT + "-activity2-examples.csv", rows);
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { closeNote(); closeCard(); $("hostOverlay").classList.remove("open"); if (presenting) setPresent(false); }
+  if (e.key === "p" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) && current !== "home") setPresent(!presenting);
+});
+
+/* =================================================================
+   NAVIGATION
+   ================================================================= */
+let current = "home";
+
+function paintCount() {
+  const pill = $("countPill");
+  if (current === "a1") {
+    pill.hidden = false;
+    pill.textContent = notes.length + (notes.length === 1 ? " note" : " notes");
+  } else if (current === "a2") {
+    pill.hidden = false;
+    pill.textContent = cards.length + (cards.length === 1 ? " example" : " examples");
+  } else {
+    pill.hidden = true;
+  }
+}
+
+function show(name) {
+  current = ["home", "a1", "a2"].indexOf(name) >= 0 ? name : "home";
+  ["home", "a1", "a2"].forEach(function (v) {
+    $("view-" + v).classList.toggle("active", v === current);
+  });
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-go") === current));
+  });
+
+  $("viewToggle").hidden = current !== "a1";
+  $("presentBtn").hidden = current === "home";
+  const addBtn = $("addBtnTop"), fab = $("addBtnFab");
+  if (current === "a1") { addBtn.hidden = false; fab.hidden = false; addBtn.textContent = "Add a note"; fab.textContent = "Add a note"; }
+  else if (current === "a2") { addBtn.hidden = false; fab.hidden = false; addBtn.textContent = "Add your example"; fab.textContent = "Add your example"; }
+  else { addBtn.hidden = true; fab.hidden = true; }
+
+  paintCount();
+  paintPresentCount();
+  window.scrollTo(0, 0);
+  if (current === "a1") fitStage();
+}
+
+/* ---------- present mode ---------- */
+let presenting = false;
+
+function paintPresentCount() {
+  if (!presenting) return;
+  $("presentCount").textContent = current === "a2"
+    ? cards.length + (cards.length === 1 ? " example so far" : " examples so far")
+    : notes.length + (notes.length === 1 ? " note so far" : " notes so far");
+}
+
+function setPresent(on) {
+  presenting = on;
+  document.body.classList.toggle("present", on);
+  $("presentBar").hidden = !on;
+  if (on) {
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen().catch(function () { /* blocked, still fine */ });
+    if (current === "a1") setLayout(true);
+  } else if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(function () { /* ignore */ });
+  }
+  paintPresentCount();
+  fitStage();
+}
+
+$("presentBtn").addEventListener("click", function () { setPresent(true); });
+$("presentExit").addEventListener("click", function () { setPresent(false); });
+document.addEventListener("fullscreenchange", function () {
+  if (!document.fullscreenElement && presenting) setPresent(false);
+});
+
+function openAdd() { if (current === "a1") openNote(); else if (current === "a2") openCard(); }
+$("addBtnTop").addEventListener("click", openAdd);
+$("addBtnFab").addEventListener("click", openAdd);
+
+document.querySelectorAll("[data-go]").forEach(function (b) {
+  b.addEventListener("click", function () { location.hash = b.getAttribute("data-go") === "home" ? "" : "#" + b.getAttribute("data-go"); });
+});
+window.addEventListener("hashchange", function () { show((location.hash || "").replace("#", "") || "home"); });
+
+/* ---------- QR codes on the home screen ---------- */
+(function () {
+  const base = location.href.split("#")[0];
+  [{ box: "qr1", label: "url1", url: base + "#a1" }, { box: "qr2", label: "url2", url: base + "#a2" }]
+    .forEach(function (t) {
+      $(t.label).textContent = t.url;
+      const box = $(t.box);
+      if (window.QRCode) {
+        new QRCode(box, { text: t.url, width: 190, height: 190, correctLevel: QRCode.CorrectLevel.M });
+      } else {
+        const img = document.createElement("img");
+        img.alt = "QR code linking to " + t.url;
+        img.src = "https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=" + encodeURIComponent(t.url);
+        box.appendChild(img);
+      }
+    });
+})();
+
+/* ---------- start ---------- */
+const pill = $("modePill");
+pill.textContent = CLOUD ? "Live board" : "Solo mode — not shared";
+pill.className = "pill " + (CLOUD ? "live" : "local");
+$("setupWarn").hidden = CLOUD;
+paintHostState();
+
+/* Draw the interface straight away. The database connects behind it, so a slow
+   or restricted network delays the notes rather than the whole page. */
+render1();
+render2();
+show((location.hash || "").replace("#", "") || "home");
+if (window.innerWidth < 900) setLayout(false);
+
+(async function connect() {
+  try {
+    store1 = await createStore("activity1");
+    store2 = await createStore("activity2");
+    store1.subscribe(function (items) { notes = items; render1(); });
+    store2.subscribe(function (items) { cards = items; render2(); });
+  } catch (e) {
+    console.error("Could not reach the database:", e);
+    pill.textContent = "Offline — cannot reach the board";
+    pill.className = "pill local";
+  }
+})();
+</script>
+</body>
+</html>
